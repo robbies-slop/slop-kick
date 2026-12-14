@@ -1,0 +1,11 @@
+# Render blueprint: New > Blueprint > pick your repo.
+# Free plan: no card needed, but the service sleeps after ~15 min without traffic
+# (the first visitor waits ~30-50 s while it wakes). Rooms in progress are lost on sleep.
+services:
+  - type: web
+    name: spot-kick
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
